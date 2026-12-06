@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlanPilot — Turn a brief into a day-by-day plan</title>
+<meta name="description" content="PlanPilot is a deterministic-first, client-side planning agent. Type a brief, get a typed day-by-day action plan, approve it, and execute it with a full activity log.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand"><span class="brand-mark">P</span> PlanPilot</div>
+    <nav><a href="#how">How it works</a><a href="#planner">Planner</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Turn a brief into a plan you can actually follow.</h1>
+    <p class="lede">Type what you want to do and how much time you have. PlanPilot parses your brief, builds a typed day-by-day action plan, waits for your approval, then tracks execution — with an audit trail of every agent action.</p>
+  </section>
+
+  <section id="planner" class="card">
+    <h2>1. Your brief</h2>
+    <label for="briefInput">Describe your goal, total days, and hours per day</label>
+    <textarea id="briefInput" rows="3" placeholder="e.g. Prepare for a data structures exam in 5 days, 2 hours a day"></textarea>
+    <div class="presets">
+      <span>Try an example:</span>
+      <button type="button" class="chip" data-preset="Prepare for a data structures exam in 5 days, 2 hours a day">Data structures exam · 5 days</button>
+      <button type="button" class="chip" data-preset="Launch a small portfolio site in 3 days, 3 hours a day">Portfolio site · 3 days</button>
+      <button type="button" class="chip" data-preset="Learn the basics of photography in 4 days, 1 hour a day">Photography basics · 4 days</button>
+    </div>
+    <button type="button" id="generateBtn" class="primary">Generate plan</button>
+    <p id="parseSummary" class="muted" aria-live="polite"></p>
+  </section>
+
+  <section id="planSection" class="card hidden">
+    <h2>2. Your typed plan</h2>
+    <div id="planMeta" class="plan-meta"></div>
+    <div id="planDays"></div>
+
+    <div class="add-step">
+      <h3>Add a custom step</h3>
+      <div class="add-grid">
+        <input id="customTitle" type="text" placeholder="Step title, e.g. Review flashcards">
+        <select id="customType">
+          <option value="learn">learn</option>
+          <option value="practice">practice</option>
+          <option value="review">review</option>
+          <option value="build">build</option>
+          <option value="test">test</option>
+          <option value="ship">ship</option>
+        </select>
+        <select id="customDay"></select>
+        <input id="customDuration" type="number" min="15" step="15" value="60" aria-label="Duration in minutes">
+        <button type="button" id="addStepBtn">Add step</button>
+      </div>
+      <p class="muted small">Duration is in minutes. You can also remove any step with its Remove button.</p>
+    </div>
+
+    <button type="button" id="approveBtn" class="primary">Approve plan &amp; start executing</button>
+  </section>
+
+  <section id="executeSection" class="card hidden">
+    <h2>3. Execute</h2>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <span id="progressText">0% complete</span>
+    </div>
+    <div id="executeList"></div>
+    <p id="completeBanner" class="banner hidden">Plan complete. Nice work — every step is checked off.</p>
+  </section>
+
+  <section class="card">
+    <h2>Activity log</h2>
+    <p class="muted small">An audit trail of every agent action in this session.</p>
+    <ul id="activityLog" class="log"></ul>
+  </section>
+
+  <section id="how" class="card">
+    <h2>How it works</h2>
+    <ol class="how-list">
+      <li><strong>Brief.</strong> You describe a goal in plain language, with a time budget.</li>
+      <li><strong>Typed plan.</strong> A deterministic parser extracts the topic, total days, and hours per day, classifies the brief as study-type or build-type, and generates steps typed <code>learn / practice / review</code> or <code>build / test / ship</code> — each with a duration and a checkpoint.</li>
+      <li><strong>Approve / edit.</strong> Nothing runs until you approve. Remove steps or add your own first.</li>
+      <li><strong>Execute.</strong> Check steps off and watch progress update.</li>
+      <li><strong>Activity log.</strong> Every agent action is timestamped and recorded, so the plan is auditable, not a black box.</li>
+    </ol>
+    <p><strong>Deterministic-first design:</strong> the core planner runs entirely in your browser with transparent, rule-based logic. No API key, no network call, no account. An optional LLM adapter is documented in the code and is <strong>off by default</strong> — the full app works without it.</p>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>PlanPilot · Built for AI OpenBuild, December 2026 · MIT License</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
